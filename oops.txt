@@ -1,0 +1,175 @@
+1.Class and Object
+class Student {
+    int id;
+    String name;
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.id = 1;
+        s.name = "Lalitha";
+        s.display();
+    }
+}
+
+
+2. Constructor
+class Student {
+    int id;
+    String name;
+
+    Student(int i, String n) {
+        id = i;
+        name = n;
+    }
+
+    void display() {
+        System.out.println(id + " " + name);
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student(101, "Java");
+        s.display();
+    }
+}
+
+
+3. Method
+class Calculator {
+    void add(int a, int b) {
+        System.out.println("Sum = " + (a + b));
+    }
+
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        c.add(10, 20);
+    }
+}
+
+
+4. Encapsulation 
+class Bank {
+    private int balance = 1000;
+
+    public int getBalance() {
+        return balance;
+    }
+
+    public static void main(String[] args) {
+        Bank b = new Bank();
+        System.out.println(b.getBalance());
+    }
+}
+
+
+5. Inheritance
+class Animal {
+    void eat() {
+        System.out.println("Eating...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barking...");
+    }
+
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.eat();
+        d.bark();
+    }
+}
+
+
+6.Method Overriding
+class Parent {
+    void show() {
+        System.out.println("Parent class");
+    }
+}
+
+class Child extends Parent {
+    void show() {
+        System.out.println("Child class");
+    }
+
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.show();
+    }
+}
+
+
+7. Polymorphism 
+class Shape {
+    void draw() {
+        System.out.println("Drawing shape");
+    }
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing circle");
+    }
+
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+    }
+}
+
+
+8.Method Overloading (Compile-Time Polymorphism)
+class MathOperation {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static void main(String[] args) {
+        MathOperation m = new MathOperation();
+        System.out.println(m.add(2, 3));
+        System.out.println(m.add(1, 2, 3));
+    }
+}
+
+
+9.Abstraction 
+abstract class Vehicle {
+    abstract void run();
+}
+
+class Bike extends Vehicle {
+    void run() {
+        System.out.println("Bike is running");
+    }
+
+    public static void main(String[] args) {
+        Vehicle v = new Bike();
+        v.run();
+    }
+}
+
+
+ 10.Interface
+interface Printable {
+    void print();
+}
+
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing document");
+    }
+
+    public static void main(String[] args) {
+        Document d = new Document();
+        d.print();
+    }
+}

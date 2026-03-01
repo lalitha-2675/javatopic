@@ -1,0 +1,151 @@
+1. Creating Thread by Extending Thread Class
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+    }
+}
+
+
+2. Creating Thread Using Runnable Interface
+class MyRunnable implements Runnable {
+    public void run() {
+        System.out.println("Runnable thread running");
+    }
+
+    public static void main(String[] args) {
+        Thread t = new Thread(new MyRunnable());
+        t.start();
+    }
+}
+
+
+3. Printing Numbers Using Thread
+class NumberThread extends Thread {
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+    }
+
+    public static void main(String[] args) {
+        NumberThread t = new NumberThread();
+        t.start();
+    }
+}
+
+
+4. Two Threads Running at Same Time
+class A extends Thread {
+    public void run() {
+        System.out.println("Thread A");
+    }
+}
+
+class B extends Thread {
+    public void run() {
+        System.out.println("Thread B");
+    }
+
+    public static void main(String[] args) {
+        new A().start();
+        new B().start();
+    }
+}
+
+
+5. Thread with Sleep Method
+class SleepExample extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(i);
+            try {
+                Thread.sleep(1000);
+            } catch (Exception e) {
+                System.out.println(e);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        new SleepExample().start();
+    }
+}
+
+
+6. Thread Name Example
+class ThreadNameExample extends Thread {
+    public void run() {
+        System.out.println("Thread name: " + Thread.currentThread().getName());
+    }
+
+    public static void main(String[] args) {
+        ThreadNameExample t = new ThreadNameExample();
+        t.start();
+    }
+}
+
+
+7. Setting Thread Priority
+class PriorityExample extends Thread {
+    public void run() {
+        System.out.println("Priority: " + getPriority());
+    }
+
+    public static void main(String[] args) {
+        PriorityExample t = new PriorityExample();
+        t.setPriority(8);
+        t.start();
+    }
+}
+
+
+8. Checking Thread is Alive or Not
+class IsAliveExample extends Thread {
+    public void run() {
+        System.out.println("Thread running");
+    }
+
+    public static void main(String[] args) {
+        IsAliveExample t = new IsAliveExample();
+        t.start();
+        System.out.println("Is Alive: " + t.isAlive());
+    }
+}
+
+
+9. Join Method Example
+class JoinExample extends Thread {
+    public void run() {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println(i);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        JoinExample t = new JoinExample();
+        t.start();
+        t.join();
+        System.out.println("Main thread finished");
+    }
+}
+
+
+10.S Multiple Threads Using Runnable
+class Task implements Runnable {
+    public void run() {
+        System.out.println(Thread.currentThread().getName() + " running");
+    }
+
+    public static void main(String[] args) {
+        Thread t1 = new Thread(new Task());
+        Thread t2 = new Thread(new Task());
+        t1.start();
+        t2.start();
+    }
+}
+✅

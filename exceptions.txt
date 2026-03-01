@@ -1,0 +1,160 @@
+1.Try–Catch (Arithmetic Exception)
+class ArithmeticExample {
+    public static void main(String[] args) {
+        try {
+            int a = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        }
+    }
+}
+
+
+2. Try–Catch–Finally
+class FinallyExample {
+    public static void main(String[] args) {
+        try {
+            int x = 10 / 2;
+            System.out.println(x);
+        } catch (Exception e) {
+            System.out.println("Error occurred");
+        } finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+
+
+3. Multiple Catch Blocks
+class MultipleCatch {
+    public static void main(String[] args) {
+        try {
+            int[] arr = new int[5];
+            arr[10] = 50;
+        } catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception");
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array Index Error");
+        }
+    }
+}
+
+
+4. NullPointerException
+class NullPointerExample {
+    public static void main(String[] args) {
+        try {
+            String s = null;
+            System.out.println(s.length());
+        } catch (NullPointerException e) {
+            System.out.println("Null value found");
+        }
+    }
+}
+
+
+5. NumberFormatException
+class NumberFormatExample {
+    public static void main(String[] args) {
+        try {
+            String s = "abc";
+            int n = Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number format");
+        }
+    }
+}
+
+
+6. Nested Try Block
+class NestedTry {
+    public static void main(String[] args) {
+        try {
+            try {
+                int a = 10 / 0;
+            } catch (ArithmeticException e) {
+                System.out.println("Inner catch");
+            }
+            int[] arr = new int[3];
+            arr[5] = 10;
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Outer catch");
+        }
+    }
+}
+
+
+7. Throw Keyword
+class ThrowExample {
+    static void checkAge(int age) {
+        if (age < 18) {
+            throw new ArithmeticException("Not eligible");
+        } else {
+            System.out.println("Eligible");
+        }
+    }
+
+    public static void main(String[] args) {
+        checkAge(16);
+    }
+}
+
+
+8. Throws Keyword
+class ThrowsExample {
+    static void divide() throws ArithmeticException {
+        int a = 10 / 0;
+    }
+
+    public static void main(String[] args) {
+        try {
+            divide();
+        } catch (Exception e) {
+            System.out.println("Exception handled");
+        }
+    }
+}
+
+
+9. Custom Exception
+class MyException extends Exception {
+    MyException(String msg) {
+        super(msg);
+    }
+}
+
+class CustomExceptionDemo {
+    static void validate(int marks) throws MyException {
+        if (marks < 40)
+            throw new MyException("Fail");
+        else
+            System.out.println("Pass");
+    }
+
+    public static void main(String[] args) {
+        try {
+            validate(30);
+        } catch (MyException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+10. Exception Propagation
+class Propagation {
+    static void method1() {
+        int a = 10 / 0;
+    }
+
+    static void method2() {
+        method1();
+    }
+
+    public static void main(String[] args) {
+        try {
+            method2();
+        } catch (ArithmeticException e) {
+            System.out.println("Exception propagated");
+        }
+    }
+}

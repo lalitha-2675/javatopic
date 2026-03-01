@@ -1,0 +1,187 @@
+1. Simple Interface
+interface Animal {
+    void sound();
+}
+
+class Dog implements Animal {
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.sound();
+    }
+}
+
+
+2. Interface with Multiple Methods
+interface Calculator {
+    void add();
+    void subtract();
+}
+
+class Math implements Calculator {
+    public void add() {
+        System.out.println("Addition");
+    }
+
+    public void subtract() {
+        System.out.println("Subtraction");
+    }
+
+    public static void main(String[] args) {
+        Math m = new Math();
+        m.add();
+        m.subtract();
+    }
+}
+
+
+
+3.Multiple Classes Implementing One Interface
+interface Vehicle {
+    void run();
+}
+
+class Bike implements Vehicle {
+    public void run() {
+        System.out.println("Bike running");
+    }
+}
+
+class Car implements Vehicle {
+    public void run() {
+        System.out.println("Car running");
+    }
+
+    public static void main(String[] args) {
+        Vehicle v1 = new Bike();
+        Vehicle v2 = new Car();
+        v1.run();
+        v2.run();
+    }
+}
+
+
+4. Multiple Inheritance using Interface
+interface A {
+    void show();
+}
+
+interface B {
+    void display();
+}
+
+class Test implements A, B {
+    public void show() {
+        System.out.println("Show method");
+    }
+
+    public void display() {
+        System.out.println("Display method");
+    }
+
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show();
+        t.display();
+    }
+}
+
+
+5. Interface Reference Variable
+interface Shape {
+    void draw();
+}
+
+class Circle implements Shape {
+    public void draw() {
+        System.out.println("Drawing circle");
+    }
+
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+    }
+}
+
+
+6. Default Method in Interface (Java 8+)
+interface Printer {
+    default void print() {
+        System.out.println("Printing...");
+    }
+}
+
+class Document implements Printer {
+    public static void main(String[] args) {
+        Document d = new Document();
+        d.print();
+    }
+}
+
+
+7. Static Method in Interface
+interface MathUtil {
+    static void show() {
+        System.out.println("Static method in interface");
+    }
+
+    public static void main(String[] args) {
+        MathUtil.show();
+    }
+}
+
+8.Interface Extending Another Interface
+interface A {
+    void methodA();
+}
+
+interface B extends A {
+    void methodB();
+}
+
+class Demo implements B {
+    public void methodA() {
+        System.out.println("Method A");
+    }
+
+    public void methodB() {
+        System.out.println("Method B");
+    }
+
+    public static void main(String[] args) {
+        Demo d = new Demo();
+        d.methodA();
+        d.methodB();
+    }
+}
+
+
+9. Interface with Constants
+interface Data {
+    int VALUE = 100; // public static final by default
+}
+
+class Test {
+    public static void main(String[] args) {
+        System.out.println(Data.VALUE);
+    }
+}
+
+10. Interface as Callback
+interface ButtonClick {
+    void onClick();
+}
+
+class App implements ButtonClick {
+    public void onClick() {
+        System.out.println("Button clicked");
+    }
+
+    public static void main(String[] args) {
+        ButtonClick b = new App();
+        b.onClick();
+    }
+}
